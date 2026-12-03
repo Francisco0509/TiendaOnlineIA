@@ -1,0 +1,48 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Panel de Administración</h1>
+    <span class="badge text-bg-primary">Rol: Admin</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Productos registrados</div>
+                <div class="fs-3 fw-bold">@ViewBag.TotalProductos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Sin stock</div>
+                <div class="fs-3 fw-bold text-danger">@ViewBag.ProductosSinStock</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Órdenes abiertas</div>
+                <div class="fs-3 fw-bold text-warning">@ViewBag.OrdenesAbiertas</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Ventas acumuladas</div>
+                <div class="fs-3 fw-bold text-success">@(((decimal)ViewBag.VentasTotales).ToString("C"))</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    Aquí iremos conectando los módulos de Productos, Stock, Proveedores, Órdenes de Compra, Banners (Header/Footer), Seguimiento de Órdenes y Reportes.
+</div>

@@ -1,0 +1,100 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.Orden>
+
+@{
+    ViewData["Title"] = "Reporte de Ventas";
+    var ordenes = Model.ToList();
+    decimal totalVentas = ViewBag.TotalVentas ?? 0m;
+    int totalUnidades = ViewBag.TotalUnidades ?? 0;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Reporte de Ventas</h1>
+    <button type="button" onclick="window.print()" class="btn btn-outline-secondary btn-sm">
+        Imprimir / Guardar PDF
+    </button>
+</div>
+
+<form method="get" class="row g-3 card card-body shadow-sm mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Desde</label>
+        <input type="date" name="desde" value="@ViewBag.Desde" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Hasta</label>
+        <input type="date" name="hasta" value="@ViewBag.Hasta" class="form-control" />
+    </div>
+    <div class="col-md-4 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">Filtrar</button>
+        <a asp-area="Admin" asp-controller="Reportes" asp-action="Ventas" class="btn btn-outline-secondary">
+            Limpiar
+        </a>
+    </div>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Ventas en el periodo</div>
+                <div class="fs-4 fw-bold text-success">@totalVentas.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Órdenes válidas</div>
+                <div class="fs-4 fw-bold">@ordenes.Count</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-body-secondary small">Unidades vendidas</div>
+                <div class="fs-4 fw-bold text-primary">@totalUnidades</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Orden</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th class="text-center">Unidades</th>
+                    <th>Estado</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!ordenes.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-body-secondary py-4">
+                            No hay ventas registradas en el rango seleccionado.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var orden in ordenes)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@orden.NumeroOrden</td>
+                            <td>@orden.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@(orden.Usuario?.NombreCompleto ?? orden.Usuario?.Email ?? orden.UsuarioId)</td>
+                            <td class="text-center">@orden.Detalles.Sum(d => d.Cantidad)</td>
+                            <td><span class="badge text-bg-info">@orden.Estado</span></td>
+                            <td class="text-end fw-bold">@orden.Total.ToString("C")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

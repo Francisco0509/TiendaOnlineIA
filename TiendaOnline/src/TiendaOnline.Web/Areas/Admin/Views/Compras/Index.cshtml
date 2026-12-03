@@ -1,0 +1,219 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.OrdenCompra>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    ViewData["Title"] = "Compras y Proveedores";
+    var proveedores = ViewBag.ListaProveedores as IEnumerable<Proveedor> ?? Enumerable.Empty<Proveedor>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Compras y Proveedores</h1>
+    <a asp-area="Admin" asp-controller="Reportes" asp-action="Movimientos" class="btn btn-outline-secondary btn-sm">
+        Ver movimientos de inventario
+    </a>
+</div>
+
+@if (TempData["Success"] is not null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is not null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4 mb-4">
+    <!-- Nueva Orden de Compra -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-semibold">Nueva orden de compra</div>
+            <div class="card-body">
+                <form asp-area="Admin" asp-controller="Compras" asp-action="CrearOrdenCompra" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+
+                    <div class="col-md-6">
+                        <label class="form-label">Proveedor</label>
+                        <select name="proveedorId" asp-items="ViewBag.Proveedores" class="form-select" required>
+                            <option value="">-- Selecciona un proveedor --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Producto</label>
+                        <select name="productoId" asp-items="ViewBag.Productos" class="form-select" required>
+                            <option value="">-- Selecciona un producto --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" name="cantidad" min="1" value="1" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Costo unitario</label>
+                        <input type="number" name="costoUnitario" step="0.01" min="0" class="form-control" required />
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Generar orden de compra</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nuevo Proveedor -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-semibold">Registrar proveedor</div>
+            <div class="card-body">
+                <form asp-area="Admin" asp-controller="Compras" asp-action="CrearProveedor" method="post" class="row g-3">
+                    @Html.AntiForgeryToken()
+
+                    <div class="col-12">
+                        <label class="form-label">Nombre / Razón social</label>
+                        <input type="text" name="nombre" class="form-control" maxlength="150" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Contacto</label>
+                        <input type="text" name="contacto" class="form-control" maxlength="120" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" name="telefono" class="form-control" maxlength="40" />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Correo</label>
+                        <input type="email" name="correo" class="form-control" maxlength="150" />
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-outline-primary">Guardar proveedor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Órdenes de Compra -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header fw-semibold">Órdenes de compra</div>
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>OC #</th>
+                    <th>Proveedor</th>
+                    <th>Detalle</th>
+                    <th>Fecha creación</th>
+                    <th class="text-end">Total</th>
+                    <th>Estado</th>
+                    <th class="text-end">Recepción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-body-secondary py-4">
+                            No hay órdenes de compra registradas.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var oc in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">OC-@oc.Id</td>
+                            <td>@(oc.Proveedor?.Nombre ?? $"Proveedor #{oc.ProveedorId}")</td>
+                            <td>
+                                @foreach (var det in oc.Detalles)
+                                {
+                                    <div class="small">
+                                        @(det.Producto?.Nombre ?? $"Producto #{det.ProductoId}") —
+                                        <strong>@det.Cantidad</strong> u. a @det.CostoUnitario.ToString("C")
+                                    </div>
+                                }
+                            </td>
+                            <td>@oc.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-end fw-bold">@oc.Total.ToString("C")</td>
+                            <td>
+                                @if (oc.Recibida)
+                                {
+                                    <span class="badge text-bg-success">Recibida</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-warning">Pendiente</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (!oc.Recibida)
+                                {
+                                    <form asp-area="Admin" asp-controller="Compras" asp-action="RecibirOrdenCompra" method="post"
+                                          class="d-inline" onsubmit="return confirm('¿Confirmar recepción de OC-@oc.Id? Esto sumará stock al inventario.');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@oc.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success">Marcar recibida</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <small class="text-body-secondary">
+                                        @oc.FechaRecepcion?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                    </small>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Catálogo de Proveedores -->
+<div class="card shadow-sm">
+    <div class="card-header fw-semibold">Proveedores registrados</div>
+    <div class="card-body table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Contacto</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var prov in proveedores)
+                {
+                    <tr>
+                        <td class="fw-semibold">@prov.Nombre</td>
+                        <td>@(prov.Contacto ?? "-")</td>
+                        <td>@(prov.Telefono ?? "-")</td>
+                        <td>@(prov.Correo ?? "-")</td>
+                        <td>
+                            <span class="badge @(prov.Activo ? "text-bg-success" : "text-bg-secondary")">
+                                @(prov.Activo ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

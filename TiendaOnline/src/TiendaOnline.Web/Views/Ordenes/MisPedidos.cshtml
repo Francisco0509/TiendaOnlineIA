@@ -1,0 +1,95 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.Orden>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    ViewData["Title"] = "Seguimiento de Órdenes";
+    bool soloAbiertas = ViewBag.SoloAbiertas ?? true;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h3 mb-0">Seguimiento y Cierre de Órdenes</h1>
+    <div class="btn-group">
+        <a asp-area="Admin" asp-controller="Ordenes" asp-action="Index" asp-route-soloAbiertas="true"
+           class="btn btn-sm @(soloAbiertas ? "btn-primary" : "btn-outline-primary")">
+            Órdenes abiertas
+        </a>
+        <a asp-area="Admin" asp-controller="Ordenes" asp-action="Index" asp-route-soloAbiertas="false"
+           class="btn btn-sm @(!soloAbiertas ? "btn-primary" : "btn-outline-primary")">
+            Todas las órdenes
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] is not null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] is not null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Orden</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Pago</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    var ultimoPago = o.Pagos.OrderByDescending(p => p.Id).FirstOrDefault();
+                    <tr>
+                        <td class="fw-semibold">@o.NumeroOrden</td>
+                        <td>
+                            <div>@(o.Usuario?.NombreCompleto ?? o.Usuario?.Email)</div>
+                            <small class="text-body-secondary">@o.DireccionEntrega</small>
+                        </td>
+                        <td>@o.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (ultimoPago is not null)
+                            {
+                                <span class="badge text-bg-secondary">@ultimoPago.Metodo</span>
+                                <small class="d-block @(ultimoPago.Confirmado ? "text-success" : "text-warning")">
+                                    @(ultimoPago.Confirmado ? "Pagado" : "Pendiente cobro")
+                                </small>
+                            }
+                        </td>
+                        <td class="fw-bold">@o.Total.ToString("C")</td>
+                        <td><span class="badge text-bg-info">@o.Estado</span></td>
+                        <td class="text-end">
+                            @if (o.Estado != EstadoOrden.EntregadaCerrada && o.Estado != EstadoOrden.Cancelada)
+                            {
+                                <form asp-area="Admin" asp-controller="Ordenes" asp-action="CambiarEstado" method="post" class="d-inline-flex gap-1">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@o.Id" />
+                                    <select name="nuevoEstado" class="form-select form-select-sm" style="width: auto;">
+                                        <option value="@EstadoOrden.PagadaEnPreparacion" selected="@(o.Estado == EstadoOrden.PagadaEnPreparacion)">En preparación</option>
+                                        <option value="@EstadoOrden.EnCamino" selected="@(o.Estado == EstadoOrden.EnCamino)">En camino</option>
+                                        <option value="@EstadoOrden.EntregadaCerrada">Entregada (Cerrar)</option>
+                                        <option value="@EstadoOrden.Cancelada">Cancelar</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Actualizar</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-body-secondary small">
+                                    Cerrada @(o.FechaCierre?.ToLocalTime().ToString("dd/MM/yyyy"))
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

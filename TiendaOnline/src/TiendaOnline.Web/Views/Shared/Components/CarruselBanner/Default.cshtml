@@ -1,0 +1,48 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.BannerCarrusel>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    var lista = Model.ToList();
+    var ubicacion = (UbicacionBanner)ViewBag.Ubicacion;
+    var carouselId = $"carrusel-{ubicacion.ToString().ToLower()}";
+    var altura = ubicacion == UbicacionBanner.Header ? "240px" : "150px";
+}
+
+@if (lista.Count > 0)
+{
+    <div id="@carouselId" class="carousel slide mb-3" data-bs-ride="carousel">
+        <div class="carousel-inner rounded overflow-hidden">
+            @for (int i = 0; i < lista.Count; i++)
+            {
+                var b = lista[i];
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    @if (!string.IsNullOrWhiteSpace(b.UrlDestino))
+                    {
+                        <a href="@b.UrlDestino">
+                            <img src="@b.ImagenUrl" class="d-block w-100" style="height: @altura; object-fit: cover;" alt="@(b.Titulo ?? "Banner")" />
+                        </a>
+                    }
+                    else
+                    {
+                        <img src="@b.ImagenUrl" class="d-block w-100" style="height: @altura; object-fit: cover;" alt="@(b.Titulo ?? "Banner")" />
+                    }
+                    @if (!string.IsNullOrWhiteSpace(b.Titulo))
+                    {
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded px-2 py-1">
+                            <small>@b.Titulo</small>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+        @if (lista.Count > 1)
+        {
+            <button class="carousel-control-prev" type="button" data-bs-target="#@carouselId" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#@carouselId" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        }
+    </div>
+}

@@ -1,0 +1,69 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.Orden>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    ViewData["Title"] = "Mis pedidos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Mis pedidos</h1>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary btn-sm">
+        Seguir comprando
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Aún no has realizado ningún pedido.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Número de orden</th>
+                        <th>Fecha</th>
+                        <th>Artículos</th>
+                        <th>Método de pago</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th class="text-end">Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var orden in Model)
+                    {
+                        var ultimoPago = orden.Pagos.OrderByDescending(p => p.Id).FirstOrDefault();
+                        var badgeClass = orden.Estado switch
+                        {
+                            EstadoOrden.EntregadaCerrada => "text-bg-success",
+                            EstadoOrden.Cancelada => "text-bg-danger",
+                            EstadoOrden.EnCamino => "text-bg-primary",
+                            EstadoOrden.PagadaEnPreparacion => "text-bg-info",
+                            _ => "text-bg-warning"
+                        };
+
+                        <tr>
+                            <td class="fw-semibold">@orden.NumeroOrden</td>
+                            <td>@orden.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@orden.Detalles.Sum(d => d.Cantidad)</td>
+                            <td>@(ultimoPago?.Metodo.ToString() ?? "-")</td>
+                            <td><span class="badge @badgeClass">@orden.Estado</span></td>
+                            <td class="fw-bold">@orden.Total.ToString("C")</td>
+                            <td class="text-end">
+                                <a asp-controller="Ordenes" asp-action="Detalle" asp-route-id="@orden.Id"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Ver detalle
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

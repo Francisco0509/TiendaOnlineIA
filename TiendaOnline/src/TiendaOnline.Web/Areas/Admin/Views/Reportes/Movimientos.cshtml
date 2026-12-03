@@ -1,0 +1,62 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.MovimientoInventario>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    ViewData["Title"] = "Reporte de Movimientos de Material";
+}
+
+<h1 class="h3 mb-4">Reporte de Movimientos de Material</h1>
+
+<form method="get" class="row g-3 card card-body shadow-sm mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Tipo de movimiento</label>
+        <select name="tipo" asp-items="Html.GetEnumSelectList<TipoMovimientoInventario>()" class="form-select">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Desde</label>
+        <input type="date" name="desde" value="@ViewBag.Desde" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Hasta</label>
+        <input type="date" name="hasta" value="@ViewBag.Hasta" class="form-control" />
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th class="text-end">Cantidad</th>
+                    <th class="text-end">Stock anterior</th>
+                    <th class="text-end">Stock nuevo</th>
+                    <th>Referencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td>@m.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@(m.Producto?.Nombre ?? $"Producto #{m.ProductoId}")</td>
+                        <td><span class="badge text-bg-secondary">@m.Tipo</span></td>
+                        <td class="text-end fw-semibold @(m.Cantidad >= 0 ? "text-success" : "text-danger")">
+                            @(m.Cantidad > 0 ? $"+{m.Cantidad}" : m.Cantidad.ToString())
+                        </td>
+                        <td class="text-end">@m.StockAnterior</td>
+                        <td class="text-end fw-bold">@m.StockNuevo</td>
+                        <td>@(m.Referencia ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
