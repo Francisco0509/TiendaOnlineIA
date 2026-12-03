@@ -1,0 +1,58 @@
+@model TiendaOnline.Web.Models.Entities.Orden
+
+@{
+    ViewData["Title"] = $"Orden {Model.NumeroOrden}";
+    var pago = Model.Pagos.OrderByDescending(p => p.Id).FirstOrDefault();
+}
+
+<div class="row justify-content-center mt-3">
+    <div class="col-lg-8">
+        @if (TempData["Success"] is not null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 text-success mb-1">¡Orden registrada!</h1>
+                <p class="text-body-secondary mb-4">
+                    Número de orden: <strong>@Model.NumeroOrden</strong> — Estado: <span class="badge text-bg-info">@Model.Estado</span>
+                </p>
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">Fecha</dt>
+                    <dd class="col-sm-8">@Model.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Dirección de entrega</dt>
+                    <dd class="col-sm-8">@Model.DireccionEntrega</dd>
+
+                    <dt class="col-sm-4">Método de pago</dt>
+                    <dd class="col-sm-8">
+                        @(pago?.Metodo.ToString() ?? "-")
+                        @if (pago is not null)
+                        {
+                            <small class="ms-2 @(pago.Confirmado ? "text-success" : "text-warning")">
+                                (@(pago.Confirmado ? "Confirmado" : "Pendiente de cobro"))
+                            </small>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">Total</dt>
+                    <dd class="col-sm-8 fw-bold fs-5">@Model.Total.ToString("C")</dd>
+                </dl>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Ordenes" asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-primary">
+                        Ver detalle de la orden
+                    </a>
+                    <a asp-controller="Ordenes" asp-action="MisPedidos" class="btn btn-outline-secondary">
+                        Ir a mis pedidos
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+                        Seguir comprando
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

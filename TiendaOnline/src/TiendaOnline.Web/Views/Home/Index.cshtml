@@ -1,0 +1,123 @@
+﻿@model IEnumerable<TiendaOnline.Web.Models.Entities.Producto>
+
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+@if (TempData["Success"] is not null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is not null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Catálogo de Productos</h1>
+    <a asp-controller="Carrito" asp-action="Index" class="btn btn-outline-primary">
+        Ver carrito
+    </a>
+</div>
+
+<form method="get" class="row g-2 card card-body shadow-sm mb-4">
+    <div class="col-md-5">
+        <input type="text" name="busqueda" value="@ViewBag.Busqueda" class="form-control"
+               placeholder="Buscar por nombre, SKU o descripción..." />
+    </div>
+    <div class="col-md-4">
+        <select name="categoriaId" asp-items="ViewBag.Categorias" class="form-select">
+            <option value="">Todas las categorías</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">Filtrar</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No se encontraron productos con los filtros seleccionados.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var producto in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrWhiteSpace(producto.ImagenUrl))
+                    {
+                        <img src="@producto.ImagenUrl" class="card-img-top" alt="@producto.Nombre"
+                             style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-body-secondary d-flex align-items-center justify-content-center text-body-secondary"
+                             style="height: 200px;">
+                            Sin imagen
+                        </div>
+                    }
+
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge text-bg-secondary">@producto.Categoria?.Nombre</span>
+                            <small class="text-body-secondary">SKU: @producto.Sku</small>
+                        </div>
+
+                        <h2 class="h6 card-title mt-1">@producto.Nombre</h2>
+
+                        @if (!string.IsNullOrWhiteSpace(producto.Descripcion))
+                        {
+                            <p class="card-text small text-body-secondary flex-grow-1">
+                                @(producto.Descripcion.Length > 90
+                                    ? producto.Descripcion[..90] + "..."
+                                    : producto.Descripcion)
+                            </p>
+                        }
+                        else
+                        {
+                            <div class="flex-grow-1"></div>
+                        }
+
+                        <div class="mt-2">
+                            <div class="fs-5 fw-bold text-primary">@producto.Precio.ToString("C")</div>
+                            @if (producto.StockActual > 0)
+                            {
+                                <small class="text-success">Disponibles: @producto.StockActual</small>
+                            }
+                            else
+                            {
+                                <small class="text-danger fw-semibold">Agotado</small>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-top-0 pt-0 pb-3">
+                        <form asp-controller="Carrito" asp-action="Agregar" method="post" class="d-flex gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productoId" value="@producto.Id" />
+                            <input type="number" name="cantidad" value="1" min="1"
+                                   max="@Math.Max(1, producto.StockActual)"
+                                   class="form-control form-control-sm" style="width: 70px;"
+                                   disabled="@(producto.StockActual <= 0)" />
+                            <button type="submit" class="btn btn-sm btn-primary flex-grow-1"
+                                    disabled="@(producto.StockActual <= 0)">
+                                Agregar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

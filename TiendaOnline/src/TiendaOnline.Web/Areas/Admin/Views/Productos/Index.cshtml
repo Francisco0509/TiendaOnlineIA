@@ -1,0 +1,269 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.Producto>
+
+@{
+    ViewData["Title"] = "Productos y Stock";
+    var categoriasDb = ViewBag.CategoriasLista as IEnumerable<TiendaOnline.Web.Models.Entities.Categoria>
+                       ?? Enumerable.Empty<TiendaOnline.Web.Models.Entities.Categoria>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Productos y Stock</h1>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        Ver catálogo público
+    </a>
+</div>
+
+@if (TempData["Success"] is not null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is not null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Formulario para crear producto -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header fw-semibold">Nuevo producto</div>
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Productos" asp-action="Crear" method="post"
+              enctype="multipart/form-data" class="row g-3">
+            @Html.AntiForgeryToken()
+
+            <div class="col-md-2">
+                <label class="form-label">SKU</label>
+                <input type="text" name="sku" class="form-control" maxlength="50" required placeholder="SKU-001" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" class="form-control" maxlength="150" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Categoría</label>
+                <select name="categoriaId" class="form-select" required>
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var cat in categoriasDb)
+                    {
+                        <option value="@cat.Id">@cat.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-1">
+                <label class="form-label">Precio</label>
+                <input type="number" name="precio" step="any" min="0" class="form-control" required />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Stock inicial</label>
+                <input type="number" name="stockInicial" min="0" value="0" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Descripción (opcional)</label>
+                <input type="text" name="descripcion" class="form-control" maxlength="500" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Imagen (opcional)</label>
+                <input type="file" name="imagenArchivo" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100" id="btnGuardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Tabla de productos -->
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>SKU</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th class="text-end">Precio</th>
+                    <th class="text-center">Stock</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    var modalStockId = $"modalStock-{p.Id}";
+                    var modalEditarId = $"modalEditar-{p.Id}";
+
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(p.ImagenUrl))
+                            {
+                                <img src="@p.ImagenUrl" alt="@p.Nombre"
+                                     style="width: 56px; height: 56px; object-fit: cover;" class="rounded border" />
+                            }
+                            else
+                            {
+                                <span class="text-body-secondary small">Sin foto</span>
+                            }
+                        </td>
+                        <td class="fw-semibold">@p.Sku</td>
+                        <td>
+                            <div class="fw-semibold">@p.Nombre</div>
+                            @if (!string.IsNullOrWhiteSpace(p.Descripcion))
+                            {
+                                <small class="text-body-secondary">@p.Descripcion</small>
+                            }
+                        </td>
+                        <td>@(p.Categoria?.Nombre ?? "-")</td>
+                        <td class="text-end">@p.Precio.ToString("C")</td>
+                        <td class="text-center">
+                            <span class="badge @(p.StockActual > 0 ? "text-bg-success" : "text-bg-danger")">
+                                @p.StockActual
+                            </span>
+                        </td>
+                        <td>
+                            @if (p.Activo)
+                            {
+                                <span class="badge text-bg-primary">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Inactivo</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-sm btn-outline-success"
+                                    data-bs-toggle="modal" data-bs-target="#@modalStockId">
+                                Stock
+                            </button>
+
+                            <button type="button" class="btn btn-sm btn-outline-primary"
+                                    data-bs-toggle="modal" data-bs-target="#@modalEditarId">
+                                Editar
+                            </button>
+
+                            <form asp-area="Admin" asp-controller="Productos" asp-action="Eliminar" method="post"
+                                  class="d-inline" onsubmit="return confirm('¿Eliminar o desactivar este producto?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@p.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@foreach (var p in Model)
+{
+    var modalStockId = $"modalStock-{p.Id}";
+    var modalEditarId = $"modalEditar-{p.Id}";
+    <!-- Modal Ajuste de Stock -->
+    <div class="modal fade" id="@modalStockId" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form asp-area="Admin" asp-controller="Productos" asp-action="AgregarStock" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title">Ajustar stock — @p.Nombre</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="productoId" value="@p.Id" />
+                        <p class="small text-body-secondary">
+                            Stock actual: <strong>@p.StockActual</strong>. Usa números positivos para sumar (ej. <code>10</code>) o negativos para restar (ej. <code>-2</code>).
+                        </p>
+                        <div class="mb-3">
+                            <label class="form-label">Cantidad a ajustar</label>
+                            <input type="number" name="cantidad" class="form-control" required value="1" />
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label">Motivo / Referencia</label>
+                            <input type="text" name="motivo" class="form-control" placeholder="Conteo físico, entrada inicial, merma..." />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Aplicar ajuste</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Producto -->
+    <div class="modal fade" id="@modalEditarId" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form asp-area="Admin" asp-controller="Productos" asp-action="Editar" method="post"
+                      enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-header">
+                        <h5 class="modal-title">Editar producto — @p.Sku</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body row g-3">
+                        <input type="hidden" name="id" value="@p.Id" />
+
+                        <div class="col-md-4">
+                            <label class="form-label">SKU</label>
+                            <input type="text" name="sku" value="@p.Sku" class="form-control" required />
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" name="nombre" value="@p.Nombre" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <select name="categoriaId" class="form-select" required>
+                                @foreach (var cat in categoriasDb)
+                                {
+                                    <option value="@cat.Id" selected="@(cat.Id == p.CategoriaId)">@cat.Nombre</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Precio</label>
+                            <input type="number" name="precio" step="any" min="0" value="@p.Precio" class="form-control" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Descripción</label>
+                            <input type="text" name="descripcion" value="@p.Descripcion" class="form-control" />
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Nueva imagen (opcional)</label>
+                            <input type="file" name="imagenArchivo" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="activo" value="true" checked="@p.Activo" id="activo-@p.Id" />
+                                <label class="form-check-label" for="activo-@p.Id">Producto activo</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+

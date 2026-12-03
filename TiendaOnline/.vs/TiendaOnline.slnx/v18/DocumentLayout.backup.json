@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|d:\\proyectos\\tiendaonlineia\\tiendaonline\\src\\tiendaonline.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|solutionrelative:src\\tiendaonline.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|d:\\proyectos\\tiendaonlineia\\tiendaonline\\src\\tiendaonline.web\\areas\\admin\\controllers\\productoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|solutionrelative:src\\tiendaonline.web\\areas\\admin\\controllers\\productoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|d:\\proyectos\\tiendaonlineia\\tiendaonline\\src\\tiendaonline.web\\areas\\admin\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|solutionrelative:src\\tiendaonline.web\\areas\\admin\\views\\productos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|d:\\proyectos\\tiendaonlineia\\tiendaonline\\src\\tiendaonline.web\\models\\entities\\entities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|solutionrelative:src\\tiendaonline.web\\models\\entities\\entities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|d:\\proyectos\\tiendaonlineia\\tiendaonline\\src\\tiendaonline.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{077BC7B9-D9C2-2953-50F6-6CA1CB094928}|src\\TiendaOnline.Web\\TiendaOnline.csproj|solutionrelative:src\\tiendaonline.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "src\\TiendaOnline.Web\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "src\\TiendaOnline.Web\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAB4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T02:08:40.011Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Entities.cs",
+              "DocumentMoniker": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Models\\Entities\\Entities.cs",
+              "RelativeDocumentMoniker": "src\\TiendaOnline.Web\\Models\\Entities\\Entities.cs",
+              "ToolTip": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Models\\Entities\\Entities.cs",
+              "RelativeToolTip": "src\\TiendaOnline.Web\\Models\\Entities\\Entities.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowDkAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T02:04:11.632Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Areas\\Admin\\Views\\Productos\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\TiendaOnline.Web\\Areas\\Admin\\Views\\Productos\\Index.cshtml",
+              "ToolTip": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Areas\\Admin\\Views\\Productos\\Index.cshtml",
+              "RelativeToolTip": "src\\TiendaOnline.Web\\Areas\\Admin\\Views\\Productos\\Index.cshtml",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAAAOkAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T19:24:34.695Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Program.cs",
+              "RelativeDocumentMoniker": "src\\TiendaOnline.Web\\Program.cs",
+              "ToolTip": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Program.cs",
+              "RelativeToolTip": "src\\TiendaOnline.Web\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:55:52.024Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ProductosController.cs",
+              "DocumentMoniker": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Areas\\Admin\\Controllers\\ProductosController.cs",
+              "RelativeDocumentMoniker": "src\\TiendaOnline.Web\\Areas\\Admin\\Controllers\\ProductosController.cs",
+              "ToolTip": "D:\\Proyectos\\TiendaOnlineIA\\TiendaOnline\\src\\TiendaOnline.Web\\Areas\\Admin\\Controllers\\ProductosController.cs",
+              "RelativeToolTip": "src\\TiendaOnline.Web\\Areas\\Admin\\Controllers\\ProductosController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwCwAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T15:24:34.64Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+@model IEnumerable<TiendaOnline.Web.Models.Entities.BannerCarrusel>
+@using TiendaOnline.Web.Models.Entities
+
+@{
+    ViewData["Title"] = "Carruseles (Header y Footer)";
+}
+
+<h1 class="h3 mb-4">Carruseles de Header y Footer</h1>
+
+@if (TempData["Success"] is not null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] is not null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header fw-semibold">Agregar nueva imagen al carrusel</div>
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Banners" asp-action="Crear" method="post" enctype="multipart/form-data" class="row g-3">
+            @Html.AntiForgeryToken()
+
+            <div class="col-md-3">
+                <label class="form-label">Ubicación</label>
+                <select name="ubicacion" asp-items="Html.GetEnumSelectList<UbicacionBanner>()" class="form-select"></select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Título (opcional)</label>
+                <input type="text" name="titulo" class="form-control" maxlength="120" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">URL destino (opcional)</label>
+                <input type="text" name="urlDestino" class="form-control" placeholder="/Home/Index o https://..." />
+            </div>
+
+            <div class="col-md-1">
+                <label class="form-label">Orden</label>
+                <input type="number" name="ordenVisualizacion" value="1" class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">Imagen</label>
+                <input type="file" name="archivoImagen" accept=".jpg,.jpeg,.png,.webp" class="form-control" required />
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Guardar banner</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Vista previa</th>
+                    <th>Ubicación</th>
+                    <th>Título</th>
+                    <th>Orden</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@item.ImagenUrl" alt="@item.Titulo" style="height: 55px; width: 110px; object-fit: cover;" class="rounded border" />
+                        </td>
+                        <td><span class="badge text-bg-secondary">@item.Ubicacion</span></td>
+                        <td>@(item.Titulo ?? "-")</td>
+                        <td>@item.OrdenVisualizacion</td>
+                        <td>
+                            @if (item.Activo)
+                            {
+                                <span class="badge text-bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-dark">Inactivo</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <form asp-area="Admin" asp-controller="Banners" asp-action="AlternarActivo" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-warning">
+                                    @(item.Activo ? "Desactivar" : "Activar")
+                                </button>
+                            </form>
+                            <form asp-area="Admin" asp-controller="Banners" asp-action="Eliminar" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este banner?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
